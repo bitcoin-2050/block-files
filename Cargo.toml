@@ -1,0 +1,84 @@
+[package]
+name = "bitcoin2050-block-files"
+version = "1.0.0"
+description = "Reads the blocks a Bitcoin node keeps on disk, in chain order."
+authors = ["Mounir R'Quiba"]
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+homepage = "https://bitcoin2050.org"
+repository = "https://github.com/bitcoin-2050/block-files"
+readme = "README.md"
+keywords = ["bitcoin", "blocks", "blockchain", "parser"]
+categories = ["cryptography::cryptocurrencies", "parser-implementations", "filesystem"]
+include = ["/src/**", "/examples/**", "/README.md", "/CHANGELOG.md", "/LICENSE", "/NOTICE"]
+
+# docs.rs shows what `spent-coins` adds.
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+# Decodes the coins that a block spent. It brings the curve secp256k1: a node keeps an uncompressed key
+# by one coordinate, and the other is computed again.
+spent-coins = ["bitcoin2050-compact-encoding/node-scripts"]
+
+[dependencies]
+# Decodes the blocks and their headers.
+bitcoin2050-primitives = "1.0.0"
+# The mask nodes put on their files.
+bitcoin2050-obfuscation = "1.0.0"
+
+# Numbers, amounts and scripts as nodes keep them.
+bitcoin2050-compact-encoding = "1.0.0"
+
+[dev-dependencies]
+# This crate with every feature, so that `cargo test` needs no option.
+bitcoin2050-block-files = { path = ".", features = ["spent-coins"] }
+# Generated keys, offsets, blocks and coins.
+proptest = "1"
+# Coins written as a node writes them, for the tests that read them back.
+bitcoin2050-compact-encoding = { version = "1.0.0", features = ["node-scripts"] }
+# The two other readers of these files, for the comparison, and what they give blocks as.
+bitcoin = "0.32"
+bitcoin-block-parser = "0.5"
+blocks_iterator = { version = "3", default-features = false }
+
+[[bench]]
+name = "comparison"
+harness = false
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Errors are never swallowed, and external data never panics the process.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+min_ident_chars = "warn"
+# A new variant shows every match that must decide what to do with it.
+wildcard_enum_match_arm = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+nonminimal_bool = "warn"
+allow_attributes_without_reason = "warn"
+shadow_unrelated = "warn"
+
+[profile.bench]
+lto = "fat"
+codegen-units = 1
+
+# The fuzz targets are a workspace of their own: they build with nightly and sanitizers.
+[workspace]
+members = ["."]
+exclude = ["fuzz"]
