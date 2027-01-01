@@ -1,5 +1,7 @@
 # bitcoin2050-block-files
 
+[![tests](https://github.com/bitcoin-2050/block-files/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bitcoin-2050/block-files/actions/workflows/tests.yml) [![crates.io](https://img.shields.io/crates/v/bitcoin2050-block-files)](https://crates.io/crates/bitcoin2050-block-files) [![docs.rs](https://img.shields.io/docsrs/bitcoin2050-block-files)](https://docs.rs/bitcoin2050-block-files) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/bitcoin-2050/block-files/blob/main/LICENSE)
+
 ![bitcoin2050-block-files opens the files of a Bitcoin node, blk00000.dat and the next ones, and gives the blocks, first to last.](https://bitcoin2050.org/pictures/block-files/cover.svg)
 
 A Bitcoin node keeps the whole chain on your disk, in files named `blk00000.dat`, `blk00001.dat` and so on. This crate opens those files and gives you the blocks, first to last.
